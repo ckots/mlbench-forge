@@ -73,6 +73,10 @@ A test suite that a wrong answer can pass is worse than none. For each task I wr
 
 All of it is written up in [HARDENING.md](HARDENING.md), including the variants that nearly slipped through.
 
+## How a coding agent did
+
+I ran one fresh coding agent (Claude Sonnet 5.5) on each task, giving it only the spec and the broken starter, then scored its code with the real verifier. It passed all six on the first attempt. None of the mistakes I predicted in each `meta.yaml` showed up, which tells me these tasks are good at demonstrating verifier design and not very hard as a test of current agents. Details, caveats and what would make it a real benchmark are in [SCOREBOARD.md](SCOREBOARD.md).
+
 ## Things that went wrong while building this
 
 I would rather you see these than think it all worked first time.
@@ -90,7 +94,7 @@ I would rather you see these than think it all worked first time.
 - **CPU only.** That keeps it runnable anywhere, but it means GPU-specific problems (kernel fusion, real fp16 hardware behaviour, multi-GPU) are out of scope.
 - **Small models on purpose.** The bugs are real, the scale is not. A bug that shows up at 100M parameters is a different animal to profile.
 - **Developed on Windows 11 with Python 3.14 and CPU PyTorch 2.16.** CI uses Linux with Python 3.12. If it breaks on your setup, that is useful to know.
-- **No coding-agent results yet.** `meta.yaml` lists the mistakes I expect an agent to make on each task, but I have not run a systematic comparison, so I am not publishing pass rates.
+- **Agent results are one run each.** [SCOREBOARD.md](SCOREBOARD.md) has what a coding agent did on every task (it passed all six on the first try, so the tasks are on the easy side for a current agent). That is a single attempt per task, not a benchmark.
 
 ## Contributing
 
