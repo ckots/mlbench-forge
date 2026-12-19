@@ -1,0 +1,11 @@
+title: LayerNorm backward and AdamW in NumPy
+difficulty: medium
+skills: [numerical-methods, backpropagation, optimizers, gradient-checking]
+expected_agent_failure_modes:
+  - Treats mean and variance as constants in the LayerNorm backward, dropping two terms of dx.
+  - Reduces dgamma and dbeta over axis 0 only, which is right for 2D and wrong for 3D and 4D inputs.
+  - Computes variance as E[x^2] - E[x]^2 and loses all precision when the mean is large.
+  - Implements weight decay as L2 added to the gradient, which is Adam with L2, not AdamW.
+  - Puts eps inside the square root.
+  - Uses one global step counter, so a parameter skipped for a step gets the wrong bias correction.
+  - Imports torch and wraps torch.optim.AdamW.

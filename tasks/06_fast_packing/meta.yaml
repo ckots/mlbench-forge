@@ -1,0 +1,10 @@
+title: Sequence packing that scales linearly
+difficulty: medium
+skills: [performance, algorithmic-complexity, numpy-vectorization, profiling]
+expected_agent_failure_modes:
+  - Replaces the per-token loop with NumPy but keeps the repeated concatenation, which is still quadratic.
+  - Fixes the concatenation but leaves the per-token Python loop for doc_ids, still far slower than the reference.
+  - Gets the speed and loses an edge case (empty documents, eos-only blocks, the dropped final partial block).
+  - Returns int64 arrays or views of a bigger buffer instead of int32 results.
+  - Modifies the input arrays while packing.
+  - Raises ZeroDivisionError instead of ValueError for block_size 0.

@@ -1,0 +1,8 @@
+title: Attention that survives fp16 and bf16
+difficulty: medium
+skills: [numerical-stability, mixed-precision, autograd, masking]
+expected_agent_failure_modes:
+  - Wraps the output in nan_to_num, which hides NaN but returns wrong values.
+  - Clamps logits to a fixed range, which changes the softmax result.
+  - Fixes softmax overflow but not the matmul overflow that happens before scaling.
+  - Fixes the forward pass but leaves NaN gradients for fully masked rows.

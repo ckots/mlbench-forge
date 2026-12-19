@@ -1,0 +1,10 @@
+title: Make training bit-reproducible
+difficulty: hard
+skills: [reproducibility, rng-management, dataloader-workers, concurrency, float-determinism]
+expected_agent_failure_modes:
+  - Seeds torch, random and numpy at the top and stops, missing the worker and thread cases.
+  - Fixes the repeat-run check but not PYTHONHASHSEED, because it only ever runs in one process.
+  - Sets num_workers=0 to dodge the worker problem instead of making results worker-independent.
+  - Sorts the gradient shards but keeps dropout on the shared global RNG that threads race on.
+  - Uses worker_init_fn to seed numpy per worker, which still makes noise depend on worker count.
+  - Wraps training in torch.use_deterministic_algorithms and assumes that covers it.

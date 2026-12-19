@@ -1,0 +1,9 @@
+title: KV cache for a tiny GPT
+difficulty: medium
+skills: [inference-systems, caching, causal-masking, positional-embeddings]
+expected_agent_failure_modes:
+  - Cache keys and values but forget to offset position embeddings for new tokens.
+  - Single-token fast path works, but multi-token chunks use a wrong causal mask.
+  - Mutates the cache in place so branching continuations corrupt each other.
+  - Crashes or silently drifts once the context passes block_size (learned absolute positions).
+  - Keeps the cache correct but generate still reruns the whole window each step.

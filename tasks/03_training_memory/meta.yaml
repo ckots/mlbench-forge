@@ -1,0 +1,10 @@
+title: Cut training memory without changing the gradients
+difficulty: hard
+skills: [memory-optimization, activation-checkpointing, chunked-loss, autograd]
+expected_agent_failure_modes:
+  - Applies activation checkpointing but leaves the full (tokens x vocab) logits, which is still over budget.
+  - Chunks the loss but keeps every block's activations, which is also over budget.
+  - Casts to bfloat16 or autocasts, which saves memory but breaks the 1e-4 gradient check.
+  - Chunks the loss with sum instead of dividing by the total token count, so the loss is off by a factor.
+  - Mishandles the last chunk when tokens are not a multiple of the chunk size.
+  - Drops or double-counts gradients for the head weights across chunks.
