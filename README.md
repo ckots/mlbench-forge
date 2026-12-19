@@ -1,5 +1,7 @@
 # mlbench-forge
 
+[![ci](https://github.com/ckots/mlbench-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/ckots/mlbench-forge/actions/workflows/ci.yml)
+
 Six small machine-learning engineering tasks. Each one hands you broken or slow code, a spec, and a test suite that checks the actual numbers. Fix the code, run the tests, see if you got it right.
 
 I built this because most ML portfolios show models that train. The work I wanted to show is the other part of the job: finding out why a loss goes to NaN, why a training step runs out of memory, why two runs with the same seed disagree, and proving the fix is correct instead of saying it looks fine.
